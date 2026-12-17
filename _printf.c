@@ -2,6 +2,26 @@
 #include "main.h"
 
 /**
+ * print_unsigned - prints an unsigned integer in the base of a specifier
+ * @c: the specifier (b, u, o, x or X)
+ * @n: the number to print
+ *
+ * Return: the number of characters printed
+ */
+int print_unsigned(char c, unsigned int n)
+{
+	if (c == 'b')
+		return (print_base(n, 2, "01"));
+	if (c == 'o')
+		return (print_base(n, 8, "01234567"));
+	if (c == 'x')
+		return (print_base(n, 16, "0123456789abcdef"));
+	if (c == 'X')
+		return (print_base(n, 16, "0123456789ABCDEF"));
+	return (print_base(n, 10, "0123456789"));
+}
+
+/**
  * print_specifier - prints the argument that matches a specifier
  * @c: the character after the %
  * @args: the list of arguments
@@ -16,6 +36,8 @@ int print_specifier(char c, va_list *args)
 		return (print_string(va_arg(*args, char *)));
 	if (c == 'd' || c == 'i')
 		return (print_number(va_arg(*args, int)));
+	if (c == 'b' || c == 'u' || c == 'o' || c == 'x' || c == 'X')
+		return (print_unsigned(c, va_arg(*args, unsigned int)));
 	if (c == '%')
 		return (_putchar('%'));
 	return (_putchar('%') + _putchar(c));

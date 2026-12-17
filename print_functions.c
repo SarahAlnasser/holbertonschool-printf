@@ -58,3 +58,21 @@ int print_number(int n)
 	}
 	return (count);
 }
+
+/**
+ * print_base - prints an unsigned integer in a given base
+ * @n: the number to print
+ * @base: the base, from 2 to 16
+ * @digits: the characters used as digits
+ *
+ * Return: the number of characters printed
+ */
+int print_base(unsigned int n, unsigned int base, char *digits)
+{
+	int count = 0;
+
+	if (n >= base)
+		count += print_base(n / base, base, digits);
+	count += _putchar(digits[n % base]);
+	return (count);
+}
